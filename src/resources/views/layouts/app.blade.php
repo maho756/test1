@@ -12,12 +12,12 @@
 </head>
 
 <body>
-    <header class="header">
-        @php
+    @php
             $excludedPaths = ['thanks'];
-        @endphp
+    @endphp
 
-        @if (!in_array(Request::path(), $excludedPaths))
+    @if (!in_array(Request::path(), $excludedPaths))
+    <header class="header">
         <div class="header__logo-wrapper">
             <a href="/" class="header__logo">
                 FashionablyLate
@@ -38,8 +38,8 @@
                 @endif
             @endif  
         </div>
-        @endif
     </header>
+    @endif
 
     <main>
         @yield('content')        

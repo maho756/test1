@@ -1,4 +1,4 @@
-/* ===== 共通設定 ===== */
+
 body {
     font-family: 'Inika', serif;
     background-color: #FFFFFF;
@@ -7,23 +7,24 @@ body {
     padding: 0;
 }
 
-/* ===== 管理画面レイアウト ===== */
+
 .admin__content {
     max-width: 1500px;
     margin: 40px auto;
     padding: 0 20px;
 }
 
-/* ===== 見出し ===== */
+
 .admin__heading h2 {
     font-size: 35px;
     font-weight: 400;
     text-align: center;
     color: #8B7969;
-    margin: 0 0 50px;
+    margin-top: 150px;
+    margin-bottom: 40px;
 }
 
-/* ===== フィルター検索フォーム ===== */
+
 .admin__filter {
     display: flex;
     flex-wrap: wrap;
@@ -59,7 +60,14 @@ body {
     color: #8B7969;
     font-family: 'Inika', serif;
     appearance: none;
-    width: 180px;
+    width: 220px;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 140 140' xmlns='http://www.w3.org/2000/svg'%3E%3Cpolygon points='70,100 100,60 40,60' fill='%238B7969'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 20px;
+    padding-right: 30px;
+        /* 三角のための余白 */
 }
 
 .admin__input--date {
@@ -68,7 +76,7 @@ body {
     padding: 0 12px;
 }
 
-/* ===== ボタン類 ===== */
+
 .admin__button--search,
 .admin__button--reset,
 .admin__button--detail {
@@ -82,7 +90,6 @@ body {
 
 
 
-/* 検索ボタン */
 .admin__button--search {
     width: 102px;
     background-color: #8B7969;
@@ -90,7 +97,7 @@ body {
     border: 1px solid #8B7969;
 }
 
-/* リセットボタン */
+
 .admin__button--reset {
     width: 102px;
     background-color: #FFFFFF;
@@ -102,7 +109,7 @@ body {
     display: inline-block;
 }
 
-/* エクスポートボタン */
+
 .admin__button--export {
     width: 200px;
     height: 39px;
@@ -113,14 +120,14 @@ body {
     border-radius: 4px;
 }
 
-/* 詳細ボタン */
+
 .admin__button--detail {
     background-color: #f8f4f0;
     color: #5c4334;
     border: 1px solid #e0dcd6;
 }
 
-/* ホバー効果 */
+
 .admin__button--search:hover,
 .admin__button--reset:hover,
 .admin__button--export:hover,
@@ -128,7 +135,7 @@ body {
     opacity: 0.8;
 }
 
-/* ===== テーブルスタイル ===== */
+
 .admin__table-inner {
     width: 100%;
     border-collapse: collapse;
@@ -151,12 +158,12 @@ body {
     color: #8B7969;
 }
 
-/* 偶数行背景色 */
-.admin-table__row:nth-child(even) {
-    background-color: #f9f7f5;
-}
 
-/* ===== エクスポート + ページネーション ===== */
+/* .admin-table__row:nth-child(even) {
+    background-color: #f9f7f5;
+} */
+
+
 .admin__export {
     display: flex;
     justify-content: space-between;
@@ -165,14 +172,49 @@ body {
     margin-bottom: 20px;
 }
 
+.admin__button--export {
+    border: 1px solid #E0DFDE;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
 /* ===== ページネーション ===== */
 .pagination {
     display: flex;
-    gap: 6px;
+    justify-content: center;
+    gap: 0;
     align-items: center;
     font-family: 'Inika', serif;
     font-size: 16px;
+    padding-left: 0;
+    list-style: none;
 }
+
+.pagination li,
+.pagination .page-link {
+    margin: 0;
+}
+
+.pagination li+li .page-link {
+    border-left: none;
+}
+
+.pagination li {
+    display: block;
+    margin: 0;
+    /* スキマ消す */
+    padding: 0;
+    border-left: none;
+    /* 左のボーダーをリセット（最初の要素除く） */
+}
+
+.pagination li:not(:first-child) .page-link,
+.pagination li:not(:first-child) span {
+    border-left: none;
+    /* 重複ボーダー防止 */
+}
+
 .pagination>p {
     display: none !important;
 }
@@ -187,6 +229,10 @@ body {
     color: #8B7969;
     text-decoration: none;
     transition: background-color 0.2s ease;
+    min-width: 40px;
+    text-align: center;
+    margin: 0;
+    border-radius: 0;
 }
 
 .pagination .page-link:hover {
@@ -208,11 +254,40 @@ body {
 }
 
 .pagination svg {
-    width: 14px;
-    height: 14px;
+    width: 16px;
+    height: 16px;
     fill: #8B7969;
+    display: inline-block;
     vertical-align: middle;
 }
+
+/* 「Previous」と「Next」を非表示にする */
+.pagination .page-item:first-child,
+.pagination .page-item:last-child {
+    display: list-item !important;
+}
+
+.pagination li:first-child .page-link {
+    border-top-left-radius: 4px;
+    border-bottom-left-radius: 4px;
+}
+
+.pagination li:last-child .page-link {
+    border-top-right-radius: 4px;
+    border-bottom-right-radius: 4px;
+}
+
+/* 左矢印のliにマージンを削除 */
+.pagination li:first-child {
+    margin-left: 0;
+}
+
+/* 矢印に対してpadding-leftがある場合 */
+.pagination .page-link svg {
+    margin-left: 0;
+    padding-left: 0;
+}
+
 
 
 /* ===== モーダル ===== */
@@ -224,6 +299,7 @@ body {
     bottom: 0;
     background: rgba(0, 0, 0, 0.5);
     z-index: 9998;
+    border: none;
 }
 
 .modal {
@@ -258,6 +334,7 @@ body {
 
 .modal__table {
     width: 100%;
+    color: #8B7969;
     border-collapse: collapse;
     margin-top: 1rem;
 }
@@ -266,14 +343,17 @@ body {
 .modal__table td {
     padding: 0.5rem 1rem;
     text-align: left;
-    border-bottom: 1px solid #ddd;
+    border-bottom: none;
     color: #5c4334;
 }
 
 .modal__delete {
+    display: block;
+    margin: 20px auto 0 auto;
     margin-top: 1.5rem;
     background-color: #b44;
     color: white;
+    border: none;
 }
 
 
