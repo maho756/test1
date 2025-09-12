@@ -1,0 +1,230 @@
+/* フォント設定と全体調整 */
+body {
+    font-family: 'Inika', serif;
+    color: #8B7969;
+    background-color: #fff;
+    margin: 0;
+    padding: 0;
+}
+
+/* フォーム全体ラッパー */
+.contact-form__content {
+    margin: 0 auto;
+    padding: 150px 20px 40px;
+}
+
+/* 見出し */
+.contact-form__heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.contact-form__heading h2 {
+    font-family: 'Inika', serif;
+    font-size: 40px;
+    font-weight: 400;
+    color: #8B7969;
+    line-height: 46px;
+    width: 121px;
+    height: 46px;
+    margin: 0 auto;
+    white-space: nowrap;
+}
+
+/* フォーム本体 */
+.form {
+    max-width: 972px;
+    margin: 0 auto;
+}
+
+/* 項目ごとのグループ */
+.form__group {
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    margin-bottom: 24px;
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* ラベル部分 */
+.form__group-title {
+    width: 300px;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-family: 'Inika', serif;
+}
+
+/* 必須マーク */
+.form__label--required {
+    color: #FF6666;
+}
+
+/* 入力欄側 */
+.form__group-content,
+.form__gtroup-content {
+    flex: 1;
+}
+
+/* テキスト入力共通 */
+.form__input--text input[type="text"],
+.form__input--select select,
+.form__input--textarea textarea {
+    background-color: #F4F4F4;
+    border: none;
+    border-radius: 4px;
+    padding: 8px 12px;
+    font-size: 16px;
+    font-family: 'Inika', serif;
+    color: #333;
+    box-sizing: border-box;
+}
+
+/* 名前用（2つ並び） */
+.form__input--text input[type="text"] {
+    width: 287px;
+    height: 38px;
+    margin-right: 20px;
+}
+
+.form__input--text input[type="text"]:last-child {
+    margin-right: 0;
+}
+
+/* 共通の幅設定（メールアドレス・住所・建物名） */
+.full-width {
+    width: 620px !important;
+    height: 38px;
+}
+
+
+.form__input--textarea textarea {
+    min-height: 129px;
+    resize: vertical;
+    width: 620px;
+}
+
+/* 電話番号 */
+.form__input--tel input[type="tel"] {
+    width: 178px;
+    height: 38px;
+    background-color: #F4F4F4;
+    border: none;
+    border-radius: 4px;
+    padding: 8px 12px;
+    margin-right: 12px;
+    font-family: 'Inika', serif;
+    font-size: 16px;
+}
+
+.form__input--tel input[type="tel"]:last-child {
+    margin-right: 0;
+}
+
+/* ハイフン */
+.hyphen {
+    display: inline-block;
+    margin: 0 4px;
+    line-height: 38px;
+    font-size: 18px;
+    color: #8B7969;
+}
+
+/* セレクトボックス カスタム */
+.form__input--select {
+    position: relative;
+    display: inline-block;
+    width: 620px;
+    background-color: #F4F4F4;
+    border-radius: 4px;
+}
+
+.form__input--select select {
+    width: 100%;
+    padding-right: 40px;
+    background-color: #F4F4F4;
+    border: none;
+    border-radius: 4px;
+    height: 38px;
+    font-size: 16px;
+    font-family: 'Inika', serif;
+    color: #8B7969;
+    /* ← 選択してくださいの文字色統一 */
+    box-sizing: border-box;
+    padding: 10px 40px 10px 15px;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    cursor: pointer;
+}
+
+/* カスタム矢印 */
+.form__input--select::after {
+    content: '▾';
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+    pointer-events: none;
+    font-size: 14px;
+    color: #8B7969;
+    font-family: 'Inika', serif;
+    z-index: 2;
+}
+
+/* optionの文字色 */
+.form__input--select select option {
+    color: #333;
+}
+
+/* ラジオボタン */
+.form__input--radio input[type="radio"] {
+    width: 20px;
+    height: 20px;
+    accent-color: #8B7969;
+    margin-right: 6px;
+}
+
+.form__input--radio label {
+    font-size: 18px;
+    margin-right: 20px;
+    font-family: 'Inika', serif;
+}
+
+/* ボタン */
+.form__button {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.form__button-submit {
+    width: 160px;
+    height: 46px;
+    background-color: #82756A;
+    color: white;
+    font-family: 'Inika', serif;
+    font-size: 16px;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 40px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.form__button-submit:hover {
+    background-color: #6f655c;
+}
+
+.form__error {
+    color: #FF6666;
+    font-size: 14px;
+    margin-top: 4px;
+    display: block;
+}
+
+.form__input--textarea {
+    margin-bottom: 4px;
+}

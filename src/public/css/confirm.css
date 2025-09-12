@@ -1,0 +1,161 @@
+/* 全体設定 */
+body {
+    font-family: 'Inika', serif;
+    background-color: #FFFFFF;
+    color: #8B7969;
+    margin: 0;
+    padding: 0;
+}
+
+/* コンテンツ全体ラッパー */
+.confirm__content {
+    max-width: 1512px;
+    margin: 0 auto;
+    padding: 150px 20px 60px;
+    box-sizing: border-box;
+}
+
+/* 見出し */
+.confirm__heading {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.confirm__heading h2 {
+    font-size: 35px;
+    font-weight: 400;
+    line-height: 100%;
+    color: #8B7969;
+}
+
+/* テーブル外枠 */
+.confirm-table {
+    width: 100%;
+    max-width: 972px;
+    margin: 0 auto;
+    border: 1px solid #E0DFDE;
+    box-sizing: border-box;
+}
+
+/* テーブル本体 */
+.confirm-table__inner {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/* 行 */
+.confirm-table__row {
+    border-bottom: 1px solid #E0DFDE;
+}
+
+/* 左側の見出しセル */
+.confirm-table__header {
+    width: 305px;
+    background-color: #BAA899;
+    padding: 20px 20px 20px 62px;
+    /* ← 左側から62px */
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 100%;
+    color: #FFFFFF;
+    /* ← 文字色白 */
+    text-align: left;
+    vertical-align: top;
+    box-sizing: border-box;
+}
+
+/* 右側の内容セル */
+.confirm-table__text {
+    padding: 20px;
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 100%;
+    word-wrap: break-word;
+    box-sizing: border-box;
+}
+
+/* ボタン全体のラッパー：送信＆修正 */
+.form__button-wrapper {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+/* 送信ボタン */
+.form__button-submit {
+    width: 120px;
+    height: 42px;
+    background-color: #82756A;
+    color: #fff;
+    font-size: 20px;
+    font-family: 'Inika', serif;
+    font-weight: 400;
+    border: none;
+    padding: 10px 40px;
+    cursor: pointer;
+}
+
+/* 修正ボタン */
+.form__button-fix {
+    background: none;
+    color: #8B7969;
+    font-size: 20px;
+    font-family: 'Inika', serif;
+    font-weight: 400;
+    border: none;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+/* ------------------------
+   レスポンシブ対応
+------------------------- */
+@media screen and (max-width: 768px) {
+    .confirm__content {
+        padding: 100px 15px 40px;
+    }
+
+    .confirm__heading h2 {
+        font-size: 28px;
+    }
+
+    .confirm-table {
+        width: 100%;
+    }
+
+    .confirm-table__header,
+    .confirm-table__text {
+        display: block;
+        width: 100%;
+        padding: 15px;
+        font-size: 18px;
+    }
+
+    .form__button-wrapper {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .form__button-submit {
+        width: 100%;
+        max-width: 250px;
+        font-size: 18px;
+    }
+
+    .form__button-fix {
+        font-size: 18px;
+    }
+
+        /* お問い合わせ内容だけ高さを高くする */
+        .confirm-table__text--detail {
+            height: 116.54px;
+            /* Figma値に合わせる */
+            vertical-align: top;
+            padding-top: 20px;
+            padding-bottom: 20px;
+        }
+        
+}

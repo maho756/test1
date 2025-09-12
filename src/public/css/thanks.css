@@ -1,0 +1,64 @@
+/* 全体ラッパー */
+.thanks__content {
+    position: relative;
+    width: 100%;
+    max-width: 1512px;
+    height: 982px;
+    margin: 0 auto;
+    text-align: center;
+    background-color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+/* 背景の「Thank you」 */
+.thanks__bg-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Inika', serif;
+    font-size: 280px;
+    font-weight: 400;
+    color: rgba(139, 121, 105, 0.05);
+    /* #8B7969 with 5% opacity */
+    pointer-events: none;
+    user-select: none;
+    line-height: 1;
+    z-index: 0;
+    white-space: nowrap;
+}
+
+/* 感謝のメッセージ */
+.thanks__heading h2 {
+    position: relative;
+    font-family: 'Inika', serif;
+    font-size: 30px;
+    font-weight: 700;
+    color: #8B7969;
+    margin-bottom: 40px;
+    z-index: 1;
+    background: #fff;
+}
+
+/* HOMEボタン */
+.form__button-home-wrapper {
+    position: relative;
+    z-index: 1;
+}
+
+.form__button-home {
+    display: inline-block;
+    background-color: #82756A;
+    color: #fff;
+    font-family: 'Inika', serif;
+    font-size: 16px;
+    font-weight: 400;
+    padding: 10px 40px;
+    border: none;
+    text-decoration: none;
+    cursor: pointer;
+}
