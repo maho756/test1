@@ -1,5 +1,6 @@
 /node_modules
 /public/hot
+# public/storage を無視する（ただし public/images は追跡したい）
 /public/storage
 /storage/*.key
 /vendor
@@ -13,4 +14,6 @@ npm-debug.log
 yarn-error.log
 /.idea
 /.vscode
+
+# Docker MySQL の実データは除外
 docker/mysql/data/
