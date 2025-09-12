@@ -22,7 +22,7 @@
  ・ Laravel Fortify（ユーザー認証）
 
 ## ER図
-![ER図](public/images/er.png)
+![ER図](images/er.png)
 
 ## URL
 ・ 開発環境：http://localhost/
